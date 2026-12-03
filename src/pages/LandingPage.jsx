@@ -1,4 +1,5 @@
 import { Barcode, Utensils, ShoppingCart, Zap } from 'lucide-react'
+import CalorieCalculator from '../components/CalorieCalculator'
 
 export default function LandingPage({ onNavigate }) {
   const features = [
@@ -117,26 +118,8 @@ export default function LandingPage({ onNavigate }) {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="px-4 max-w-4xl mx-auto">
-        <div className="card bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-indigo-500/10 border border-emerald-500/20 p-12 text-center relative overflow-hidden">
-          <div className="absolute -top-12 -left-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-12 -right-12 w-48 h-48 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-          
-          <div className="relative z-10 space-y-6">
-            <h2 className="text-3xl font-bold tracking-tight text-white font-display">Ready to Transform Your Eating Habits?</h2>
-            <p className="text-slate-300 max-w-md mx-auto text-sm leading-relaxed">
-              Start with a simple barcode scan or dive into meal planning to begin your health transformation.
-            </p>
-            <button
-              onClick={() => onNavigate('scanner')}
-              className="btn-primary inline-flex items-center gap-2 mx-auto"
-            >
-              Get Started Now →
-            </button>
-          </div>
-        </div>
-      </section>
+      {/* Calorie & TDEE Calculator Section */}
+      <CalorieCalculator onNavigate={onNavigate} />
     </div>
   )
 }

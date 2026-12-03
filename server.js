@@ -12,7 +12,39 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
-const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY);
+const apiKey = (process.env.GOOGLE_API_KEY || '').trim();
+if (!apiKey) {
+  console.warn('⚠️ WARNING: GOOGLE_API_KEY is missing or empty in environment variables.');
+}
+const genAI = new GoogleGenerativeAI(apiKey);
+
+// Helper function to handle 503 high demand spikes with fallback models and retry
+async function generateContentWithFallback(prompt) {
+  const models = ['gemini-2.5-flash', 'gemini-3.5-flash'];
+  let lastError = null;
+
+  for (const modelName of models) {
+    try {
+      const model = genAI.getGenerativeModel({ model: modelName });
+      const result = await model.generateContent(prompt);
+      const response = await result.response;
+      return response.text();
+    } catch (err) {
+      lastError = err;
+      console.warn(`[Gemini ${modelName} warning]:`, err.message);
+
+      const isTemporary = err.message?.includes('503') || 
+                          err.message?.includes('high demand') || 
+                          err.message?.includes('429');
+
+      if (isTemporary) {
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+      }
+    }
+  }
+
+  throw lastError || new Error('AI models are currently experiencing high demand. Please try again shortly.');
+}
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'Server is running', timestamp: new Date().toISOString() });
@@ -83,32 +115,17 @@ app.post('/api/mealplan/generate', async (req, res) => {
       });
     }
 
-    const prompt = `
-Generate a ${days}-day meal plan.
+ const prompt = `
+Generate a ${days}-day ${cuisine} meal plan.
 
-Requirements:
-- Cuisine: ${cuisine}
-- Use foods commonly available in India
-- Meals should follow Indian eating habits
-- Include breakfast, lunch, dinner and snacks
-- Avoid western foods like burgers, pizza, pasta, tacos, sandwiches
-- Dietary Preference: ${dietary_preferences}
-- Health Goal: ${health_goals}
-- Daily Calories: ${calories}
+Dietary Preference: ${dietary_preferences}
+Health Goal: ${health_goals}
+Daily Calories: ${calories}
 
-Examples:
-
-Breakfast:
-Poha, Upma, Idli, Dosa, Besan Chilla, Moong Dal Chilla
-
-Lunch:
-Dal Roti, Rajma Chawal, Chole Chawal, Khichdi, Paneer Sabzi
-
-Dinner:
-Dal Tadka, Paneer Bhurji, Vegetable Curry, Roti, Brown Rice
-
-Snacks:
-Roasted Chana, Makhana, Fruit Chaat, Sprouts Chaat
+Rules:
+- Use foods commonly available in India.
+- Include breakfast, lunch, dinner, and snacks.
+- Match the selected cuisine and dietary preference.
 
 Return ONLY valid JSON:
 
@@ -129,13 +146,7 @@ Return ONLY valid JSON:
 }
 `;
 
-    const model = genAI.getGenerativeModel({
-      model: 'gemini-2.5-flash'
-    });
-
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const text = response.text();
+    const text = await generateContentWithFallback(prompt);
 
     let mealPlanData;
 
@@ -146,6 +157,25 @@ Return ONLY valid JSON:
         .trim();
 
       mealPlanData = JSON.parse(cleanedText);
+
+      // Normalize if AI returned array or alternative key names
+      if (Array.isArray(mealPlanData)) {
+        mealPlanData = {
+          mealPlan: mealPlanData,
+          nutritionTips: [],
+          shoppingList: []
+        };
+      } else if (mealPlanData && typeof mealPlanData === 'object') {
+        if (!Array.isArray(mealPlanData.mealPlan)) {
+          mealPlanData.mealPlan = mealPlanData.meals || mealPlanData.days || mealPlanData.plan || [];
+        }
+        if (!Array.isArray(mealPlanData.nutritionTips)) {
+          mealPlanData.nutritionTips = [];
+        }
+        if (!Array.isArray(mealPlanData.shoppingList)) {
+          mealPlanData.shoppingList = [];
+        }
+      }
     } catch (parseError) {
       console.error('JSON Parse Error:', parseError);
       console.log('Gemini Response:', text);
@@ -166,9 +196,14 @@ Return ONLY valid JSON:
   } catch (error) {
     console.error('Meal Plan Error:', error);
 
+    let errorMessage = error.message;
+    if (errorMessage?.includes('503') || errorMessage?.includes('high demand')) {
+      errorMessage = 'Gemini AI servers are temporarily experiencing high demand. Please try again in a few seconds.';
+    }
+
     res.status(500).json({
       success: false,
-      error: error.message
+      error: errorMessage
     });
   }
 });
@@ -186,10 +221,7 @@ ${allergies.length > 0 ? `User allergies: ${allergies.join(', ')}` : ''}
 
 Return JSON: {healthRating: 1-10, summary: "...", allergens: [], alternatives: [{current, replacement}], warnings: []}`;
 
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const text = response.text();
+    const text = await generateContentWithFallback(prompt);
 
     const jsonMatch = text.match(/\{[\s\S]*\}/);
     const analysis = jsonMatch ? JSON.parse(jsonMatch[0]) : { error: 'Parse failed' };
@@ -197,9 +229,15 @@ Return JSON: {healthRating: 1-10, summary: "...", allergens: [], alternatives: [
     res.json({ success: true, data: analysis });
   } catch (error) {
     console.error('Analysis error:', error);
+
+    let errorMessage = error.message;
+    if (errorMessage?.includes('503') || errorMessage?.includes('high demand')) {
+      errorMessage = 'Gemini AI servers are temporarily experiencing high demand. Please try again in a few seconds.';
+    }
+
     res.status(500).json({
       success: false,
-      error: 'Failed to analyze'
+      error: errorMessage
     });
   }
 });

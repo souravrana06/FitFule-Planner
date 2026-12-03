@@ -1,8 +1,11 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Trash2, Plus, Download } from 'lucide-react'
 
 export default function ShoppingList() {
-  const [items, setItems] = useState([])
+  const [items, setItems] = useState(() => {
+  const savedItems = localStorage.getItem('shoppingItems');
+  return savedItems ? JSON.parse(savedItems) : [];
+  })
   const [newItem, setNewItem] = useState('')
   const [category, setCategory] = useState('produce')
 
@@ -15,6 +18,13 @@ export default function ShoppingList() {
     { id: 'frozen', name: '🧊 Frozen', color: 'bg-purple-500/5 border border-purple-500/10 text-purple-400' },
     { id: 'other', name: '📦 Other', color: 'bg-slate-500/5 border border-slate-500/10 text-slate-300' }
   ]
+
+  useEffect(() => {
+  localStorage.setItem(
+    'shoppingItems',
+    JSON.stringify(items)
+  );
+  }, [items]);
 
   const addItem = (e) => {
     e.preventDefault()

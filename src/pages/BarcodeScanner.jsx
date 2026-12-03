@@ -4,6 +4,7 @@ import axios from 'axios'
 import { Camera, Upload, AlertCircle } from 'lucide-react'
 import ProductCard from '../components/ProductCard'
 
+
 export default function BarcodeScanner() {
   const [scannedProduct, setScannedProduct] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -17,10 +18,17 @@ export default function BarcodeScanner() {
     
     try {
     //   const response = await axios.post('/api/barcode/lookup', { barcode })
+        // const response = await axios.post(
+        // 'https://fitfule-planner.onrender.com/api/barcode/lookup',
+        // { barcode }
+        // )
+
+        const API_URL = import.meta.env.VITE_API_URL || '';
+
         const response = await axios.post(
-        'http://localhost:5000/api/barcode/lookup',
-        { barcode }
-        )
+          `${API_URL}/api/barcode/lookup`,
+          { barcode }
+        );
 
       setScannedProduct(response.data.data)
     } catch (err) {

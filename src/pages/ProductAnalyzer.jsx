@@ -24,7 +24,8 @@ export default function ProductAnalyzer() {
       const ingredientsList = ingredients.split(',').map(i => i.trim()).filter(i => i)
       const allergiesList = allergies.split(',').map(a => a.trim()).filter(a => a)
 
-      const response = await axios.post('/api/ingredients/analyze', {
+      const API_URL = import.meta.env.VITE_API_URL || '';
+      const response = await axios.post(`${API_URL}/api/ingredients/analyze`, {
         ingredients: ingredientsList,
         allergies: allergiesList
       })
