@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Leaf } from 'lucide-react'
+import { Leaf, Heart } from 'lucide-react'
 import Navbar from './components/Navbar'
 import LandingPage from './pages/LandingPage'
+import Dashboard from './pages/Dashboard'
 import BarcodeScanner from './pages/BarcodeScanner'
 import MealPlanGenerator from './pages/MealPlanGenerator'
 import ProductAnalyzer from './pages/ProductAnalyzer'
@@ -11,37 +12,57 @@ import './App.css'
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState('home')
+  const [mealPlanPreset, setMealPlanPreset] = useState(null)
+  const [analyzerPreset, setAnalyzerPreset] = useState('')
+
+  const handleNavigate = (page, payload = null) => {
+    if (page === 'mealplan' && payload) {
+      setMealPlanPreset(payload)
+    }
+    if (page === 'analyzer' && typeof payload === 'string') {
+      setAnalyzerPreset(payload)
+    }
+    setCurrentPage(page)
+  }
 
   const pages = {
-    home: <LandingPage onNavigate={setCurrentPage} />,
-    scanner: <BarcodeScanner />,
-    mealplan: <MealPlanGenerator />,
-    analyzer: <ProductAnalyzer />,
-    shopping: <ShoppingList />,
-    about: <About />
+    home: <LandingPage onNavigate={handleNavigate} />,
+    dashboard: <Dashboard onNavigate={handleNavigate} />,
+    scanner: <BarcodeScanner onNavigate={handleNavigate} />,
+    mealplan: <MealPlanGenerator preset={mealPlanPreset} onNavigate={handleNavigate} />,
+    analyzer: <ProductAnalyzer presetIngredients={analyzerPreset} />,
+    shopping: <ShoppingList onNavigate={handleNavigate} />,
+    about: <About onNavigate={handleNavigate} />
   }
 
   return (
-    <div className="min-h-screen bg-[#05070f] text-slate-100 selection:bg-indigo-500 selection:text-white relative overflow-hidden">
-      {/* Background Accent Gradients */}
-      <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-emerald-500/5 blur-[120px] pointer-events-none" />
-      <div className="absolute top-[30%] right-[-10%] w-[50%] h-[50%] rounded-full bg-indigo-600/5 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] left-[10%] w-[45%] h-[45%] rounded-full bg-purple-500/5 blur-[120px] pointer-events-none" />
-
-      <Navbar 
-        currentPage={currentPage} 
-        onNavigate={setCurrentPage}
+    <div className="min-h-screen bg-[#F7F9FB] text-slate-900 selection:bg-[#16A765]/20 selection:text-[#128C54] flex flex-col">
+      <Navbar
+        currentPage={currentPage}
+        onNavigate={(page) => handleNavigate(page)}
       />
 
-      <main className="pt-28 min-h-[calc(100vh-160px)] relative z-10 page-transition">
-        {pages[currentPage]}
+      <main className="flex-1 page-transition">
+        {pages[currentPage] || pages.home}
       </main>
 
-      <footer className="border-t border-slate-900/60 bg-[#080c14]/80 backdrop-blur-md py-10 mt-20 relative z-10">
-        <div className="max-w-6xl mx-auto px-4 text-center">
-          <p className="mb-2 text-slate-300 font-medium">© 2026 FitFuel Planner. Built with ❤️ for healthier eating.</p>
-          <p className="text-sm text-slate-500">
-            Data powered by Open Food Facts API & Google Gemini AI
+      <footer className="border-t border-slate-200 bg-white py-10 mt-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-[#ECFDF5] text-[#16A765] flex items-center justify-center border border-[#16A765]/20">
+              <Leaf size={17} />
+            </div>
+            <span className="font-bold text-slate-900 font-display">
+              Fit<span className="text-[#16A765]">Fuel</span> Planner
+            </span>
+          </div>
+
+          <p className="text-sm text-slate-600 flex items-center gap-1.5 text-center">
+            © 2026 FitFuel Planner. Crafted with <Heart size={14} className="text-[#FF8A24] fill-[#FF8A24]" /> for healthier everyday eating.
+          </p>
+
+          <p className="text-xs text-slate-500 font-medium">
+            Powered by Open Food Facts API & Google Gemini AI
           </p>
         </div>
       </footer>

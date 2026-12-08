@@ -1,11 +1,11 @@
 .page-transition {
-  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -13,34 +13,51 @@
   }
 }
 
+/* Orange Primary CTA Button */
+.btn-orange {
+  background: linear-gradient(135deg, #FF8A24 0%, #F2740D 100%);
+  @apply text-white font-semibold py-3.5 px-6 rounded-xl transition-all duration-300 shadow-orange-glow hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer text-center inline-flex items-center justify-center gap-2;
+}
+
+/* Green Primary Button */
 .btn-primary {
-  @apply bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-semibold py-3.5 px-6 rounded-xl transition-all duration-300 shadow-lg shadow-emerald-950/20 hover:shadow-emerald-500/25 hover:scale-[1.02] active:scale-[0.98] cursor-pointer text-center flex items-center justify-center gap-2;
+  background: linear-gradient(135deg, #16A765 0%, #128C54 100%);
+  @apply text-white font-semibold py-3.5 px-6 rounded-xl transition-all duration-300 shadow-green-glow hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer text-center inline-flex items-center justify-center gap-2;
 }
 
+/* Subtle Green Outline / Secondary Button */
 .btn-secondary {
-  @apply bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold py-3.5 px-6 rounded-xl transition-all duration-300 shadow-lg shadow-indigo-950/20 hover:shadow-indigo-500/25 hover:scale-[1.02] active:scale-[0.98] cursor-pointer text-center flex items-center justify-center gap-2;
+  @apply bg-white border border-slate-200 hover:border-[#16A765]/40 hover:bg-[#ECFDF5] text-slate-800 hover:text-[#128C54] font-semibold py-3.5 px-6 rounded-xl transition-all duration-300 shadow-sm hover:-translate-y-0.5 active:translate-y-0 cursor-pointer text-center inline-flex items-center justify-center gap-2;
 }
 
+/* Accent Orange Outline */
 .btn-accent {
-  @apply bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-semibold py-3.5 px-6 rounded-xl transition-all duration-300 shadow-lg shadow-purple-950/20 hover:shadow-purple-500/25 hover:scale-[1.02] active:scale-[0.98] cursor-pointer text-center flex items-center justify-center gap-2;
+  background: linear-gradient(135deg, #FF8A24 0%, #EA7510 100%);
+  @apply text-white font-semibold py-3.5 px-6 rounded-xl transition-all duration-300 shadow-orange-glow hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer text-center inline-flex items-center justify-center gap-2;
 }
 
+/* Clean White Card with Soft Shadow */
 .card {
-  background: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
   @apply rounded-2xl p-6 transition-all duration-300;
 }
 
 .card:hover {
-  border-color: rgba(99, 102, 241, 0.3);
-  box-shadow: 0 12px 40px 0 rgba(99, 102, 241, 0.1);
+  border-color: rgba(22, 167, 101, 0.25);
+  box-shadow: 0 12px 30px -8px rgba(22, 167, 101, 0.12), 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.card-static {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
+  @apply rounded-2xl p-6;
 }
 
 .input-field {
-  @apply w-full px-4 py-3 bg-slate-950/60 border border-slate-800 text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50 placeholder-slate-500 transition-all duration-200;
+  @apply w-full px-4 py-3 bg-[#F7F9FB] border border-slate-200 text-slate-900 rounded-xl focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#16A765]/25 focus:border-[#16A765] placeholder-slate-400 transition-all duration-200;
 }
 
 .badge {
@@ -48,17 +65,17 @@
 }
 
 .badge-success {
-  @apply badge bg-emerald-500/10 text-emerald-400 border border-emerald-500/20;
+  @apply badge bg-[#ECFDF5] text-[#128C54] border border-[#16A765]/25;
 }
 
 .badge-warning {
-  @apply badge bg-amber-500/10 text-amber-400 border border-amber-500/20;
+  @apply badge bg-[#FFF4EB] text-[#EA7510] border border-[#FF8A24]/30;
 }
 
 .badge-danger {
-  @apply badge bg-rose-500/10 text-rose-400 border border-rose-500/20;
+  @apply badge bg-rose-50 text-rose-600 border border-rose-200;
 }
 
 .badge-info {
-  @apply badge bg-sky-500/10 text-sky-400 border border-sky-500/20;
+  @apply badge bg-sky-50 text-sky-700 border border-sky-200;
 }

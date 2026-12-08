@@ -10,42 +10,42 @@
 
 body {
   font-family: "Plus Jakarta Sans", sans-serif;
-  background-color: #05070f;
-  @apply text-slate-200 antialiased overflow-x-hidden;
+  background-color: #ffffff;
+  color: #0f172a;
+  @apply antialiased overflow-x-hidden;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-/* Modern Dark Scrollbar */
+/* Clean Light Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #080c14;
+  background: #f1f5f9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3b82f6;
+  background: #16A765;
 }
 
-/* Global Styles */
-
+/* Global Spinner */
 .spinner {
-  border: 3px solid rgba(16, 185, 129, 0.1);
+  border: 3px solid rgba(22, 167, 101, 0.15);
   border-radius: 50%;
-  border-top: 3px solid #10b981;
+  border-top: 3px solid #16A765;
   width: 40px;
   height: 40px;
-  animation: spin 1s linear infinite;
+  animation: spin 0.9s linear infinite;
 }
 
 @keyframes spin {
@@ -57,10 +57,32 @@ html {
   }
 }
 
-.text-gradient-primary {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-teal-300 to-indigo-400;
+/* Barcode Scanner Laser Animation */
+@keyframes scanLine {
+  0%, 100% {
+    top: 12%;
+    opacity: 0.85;
+  }
+  50% {
+    top: 84%;
+    opacity: 1;
+  }
 }
 
-.text-gradient-secondary {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400;
+.animate-scan-line {
+  animation: scanLine 2.4s ease-in-out infinite;
+}
+
+.text-gradient-primary {
+  background: linear-gradient(135deg, #16A765 0%, #0E8A52 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-accent {
+  background: linear-gradient(135deg, #FF8A24 0%, #EA7510 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }

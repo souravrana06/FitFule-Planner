@@ -6,21 +6,32 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#10b981', // Emerald
-        secondary: '#6366f1', // Electric Indigo
-        accent: '#8b5cf6', // Purple/Violet
-        dark: '#0b0f19', // Obsidian Dark
-        light: '#f8fafc', // Slate Light
-        brand: {
-          bg: '#05070f',
-          card: 'rgba(15, 23, 42, 0.65)',
-          border: 'rgba(255, 255, 255, 0.06)',
-          glow: 'rgba(99, 102, 241, 0.15)',
-        }
+        primary: {
+          DEFAULT: '#16A765',
+          dark: '#128C54',
+          light: '#E8F8F0',
+          soft: '#ECFDF5',
+        },
+        accent: {
+          DEFAULT: '#FF8A24',
+          dark: '#EA7510',
+          light: '#FFF4EB',
+        },
+        surface: {
+          DEFAULT: '#FFFFFF',
+          muted: '#F7F9FB',
+          subtle: '#F1F5F9',
+        },
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
         display: ['Outfit', 'sans-serif']
+      },
+      boxShadow: {
+        'soft': '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
+        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04)',
+        'green-glow': '0 10px 25px -5px rgba(22, 167, 101, 0.25)',
+        'orange-glow': '0 10px 25px -5px rgba(255, 138, 36, 0.30)',
       }
     },
   },
